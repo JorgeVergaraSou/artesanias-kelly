@@ -49,9 +49,9 @@ export default function GaleriaNavidad({ galeria }: { galeria: Galeria }) {
   const foto = fotos[actual];
 
   return (
-    <Box component="section" aria-label={galeria.titulo} sx={{ mt: { xs: 5, md: 7 } }}>
+    <Box component="section" aria-label={galeria.titulo}>
       <Box textAlign="center" mb={3}>
-        <TituloDorado>{galeria.titulo}</TituloDorado>
+        <TituloDorado size="2.4rem">{galeria.titulo}</TituloDorado>
       </Box>
 
       <Box sx={{ maxWidth: 640, mx: "auto" }}>
@@ -172,7 +172,7 @@ export default function GaleriaNavidad({ galeria }: { galeria: Galeria }) {
                 aria-current={i === actual}
                 sx={{
                   flex: "none",
-                  width: { xs: 64, md: 80 },
+                  width: { xs: 64, lg: 72 },
                   aspectRatio: "1 / 1",
                   p: 0,
                   scrollSnapAlign: "center",

@@ -93,6 +93,28 @@ const coronas2026 = [
   "coronas (9).jpeg",
 ];
 
+// Fotos del 11-12-2026. Cada galería: la primera por orden de nombre es la portada.
+const wa1211 = (hora: string) => `WhatsApp Image 2026-12-11 at ${hora}.jpeg`;
+
+// Cascanueces: /public/img/navidad/2026/cascanueces/
+const cascanueces2026 = ["13.39.55", "13.40.28", "13.42.45", "13.45.54"].map(wa1211);
+
+// Decores: /public/img/navidad/2026/decores/
+const decores2026 = [
+  "13.50.42",
+  "13.52.12",
+  "13.54.21",
+  "13.54.32",
+  "13.59.05",
+  "13.59.28",
+  "14.00.31",
+  "14.04.04",
+  "14.04.28",
+].map(wa1211);
+
+// Pesebre: /public/img/navidad/2026/pesebre/
+const pesebre2026 = ["14.05.25", "14.06.00", "14.06.30", "14.06.38"].map(wa1211);
+
 export const edicionesNavidad: EdicionNavidad[] = [
   {
     anio: 2026,
@@ -116,6 +138,33 @@ export const edicionesNavidad: EdicionNavidad[] = [
           alt: "Corona navideña hecha a mano",
         },
         fotos: fotos("2026/coronas", coronas2026, "Corona navideña hecha a mano"),
+      },
+      {
+        id: "cascanueces",
+        titulo: "Cascanueces",
+        portada: {
+          src: ruta("2026/cascanueces", cascanueces2026[0]),
+          alt: "Cascanueces hecho a mano, portada",
+        },
+        fotos: fotos("2026/cascanueces", cascanueces2026.slice(1), "Cascanueces hecho a mano"),
+      },
+      {
+        id: "decores",
+        titulo: "Decores",
+        portada: {
+          src: ruta("2026/decores", decores2026[0]),
+          alt: "Decoración navideña hecha a mano, portada",
+        },
+        fotos: fotos("2026/decores", decores2026.slice(1), "Decoración navideña hecha a mano"),
+      },
+      {
+        id: "pesebre",
+        titulo: "Pesebre",
+        portada: {
+          src: ruta("2026/pesebre", pesebre2026[0]),
+          alt: "Pesebre hecho a mano, portada",
+        },
+        fotos: fotos("2026/pesebre", pesebre2026.slice(1), "Pesebre hecho a mano"),
       },
     ],
     invitacion: {

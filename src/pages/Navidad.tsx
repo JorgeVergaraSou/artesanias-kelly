@@ -281,9 +281,35 @@ export default function Navidad() {
         </Box>
 
         {/* GALERÍAS */}
-        {galerias.map((g) => (
-          <GaleriaNavidad key={g.id} galeria={g} />
-        ))}
+        {/* Flex en lugar de grid para que la última galería, si queda sola, se centre
+            con el mismo ancho que las demás. Las de una fila comparten altura (stretch). */}
+        <Box
+          sx={{
+            display: "flex",
+            flexWrap: "wrap",
+            justifyContent: "center",
+            alignItems: "stretch",
+            "--gap": { xs: "48px", md: "56px" },
+            columnGap: "var(--gap)",
+            rowGap: { xs: 6, md: 8 },
+            mt: { xs: 5, md: 7 },
+          }}
+        >
+          {galerias.map((g) => (
+            <Box
+              key={g.id}
+              sx={{
+                flex: {
+                  xs: "0 0 100%",
+                  md: "0 0 calc((100% - var(--gap)) / 2)",
+                },
+                minWidth: 0,
+              }}
+            >
+              <GaleriaNavidad galeria={g} />
+            </Box>
+          ))}
+        </Box>
 
         {/* LLAMADO A LA ACCIÓN */}
         <Box textAlign="center" mt={8}>
