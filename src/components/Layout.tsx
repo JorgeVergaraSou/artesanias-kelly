@@ -7,16 +7,18 @@ import type { ReactNode } from "react";
 import WhatsAppButton from "./WhatsAppButton";
 import { fondoNavidad } from "../theme/navidad";
 import { fondoFeria } from "../theme/ferias";
+import { fondoPapel } from "../theme/inicio";
 
 const esRuta = (pathname: string, base: string) =>
   pathname === base || pathname.startsWith(`${base}/`);
 
 export default function Layout({ children }: { children: ReactNode }) {
-  // Las rutas /navidad/* y /ferias/* usan su propio fondo de borde a borde.
+  // "/", /navidad/* y /ferias/* usan su propio fondo de borde a borde.
   const { pathname } = useLocation();
   const esNavidad = esRuta(pathname, "/navidad");
   const esFeria = esRuta(pathname, "/ferias");
-  const anchoCompleto = esNavidad || esFeria;
+  const esInicio = pathname === "/";
+  const anchoCompleto = esNavidad || esFeria || esInicio;
 
   let sxMain;
   if (esNavidad) {
@@ -28,6 +30,8 @@ export default function Layout({ children }: { children: ReactNode }) {
     } as const;
   } else if (esFeria) {
     sxMain = { position: "relative", background: fondoFeria } as const;
+  } else if (esInicio) {
+    sxMain = { position: "relative", background: fondoPapel } as const;
   }
 
   return (
