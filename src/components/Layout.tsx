@@ -6,30 +6,35 @@ import Footer from "./Footer";
 import type { ReactNode } from "react";
 import WhatsAppButton from "./WhatsAppButton";
 import { fondoNavidad } from "../theme/navidad";
+import { fondoFeria } from "../theme/ferias";
+
+const esRuta = (pathname: string, base: string) =>
+  pathname === base || pathname.startsWith(`${base}/`);
 
 export default function Layout({ children }: { children: ReactNode }) {
-  // Solo las rutas /navidad/* usan el fondo navideño de borde a borde.
+  // Las rutas /navidad/* y /ferias/* usan su propio fondo de borde a borde.
   const { pathname } = useLocation();
-  const esNavidad = pathname === "/navidad" || pathname.startsWith("/navidad/");
+  const esNavidad = esRuta(pathname, "/navidad");
+  const esFeria = esRuta(pathname, "/ferias");
+  const anchoCompleto = esNavidad || esFeria;
+
+  let sxMain;
+  if (esNavidad) {
+    sxMain = {
+      position: "relative",
+      background: fondoNavidad,
+      // Recorta la nieve (fixed) al área de <main>, sin invadir barra ni pie.
+      clipPath: "inset(0)",
+    } as const;
+  } else if (esFeria) {
+    sxMain = { position: "relative", background: fondoFeria } as const;
+  }
 
   return (
     <Box display="flex" flexDirection="column" minHeight="100vh">
       <Navbar />
-      <Box
-        component="main"
-        flex={1}
-        sx={
-          esNavidad
-            ? {
-                position: "relative",
-                background: fondoNavidad,
-                // Recorta la nieve (fixed) al área de <main>, sin invadir barra ni pie.
-                clipPath: "inset(0)",
-              }
-            : undefined
-        }
-      >
-        {esNavidad ? children : <Container sx={{ py: 4 }}>{children}</Container>}
+      <Box component="main" flex={1} sx={sxMain}>
+        {anchoCompleto ? children : <Container sx={{ py: 4 }}>{children}</Container>}
       </Box>
       <WhatsAppButton />
       <Footer />
