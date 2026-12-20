@@ -39,6 +39,19 @@ const archivosNavidena2026 = [
   "WhatsApp Image 2026-12-16 at 01.38.48 (1).jpeg",
   "WhatsApp Image 2026-12-16 at 01.38.48 (2).jpeg",
   "WhatsApp Image 2026-12-16 at 01.38.48 (3).jpeg",
+  "WhatsApp Image 2026-12-20 at 14.30.56.jpeg",
+  "WhatsApp Image 2026-12-20 at 14.30.56 (1).jpeg",
+  "WhatsApp Image 2026-12-20 at 14.30.57.jpeg",
+  "WhatsApp Image 2026-12-20 at 14.30.57 (1).jpeg",
+  "WhatsApp Image 2026-12-20 at 14.30.57 (2).jpeg",
+  "WhatsApp Image 2026-12-20 at 14.30.57 (3).jpeg",
+  "WhatsApp Image 2026-12-20 at 14.30.57 (4).jpeg",
+  "WhatsApp Image 2026-12-20 at 14.30.58.jpeg",
+  "WhatsApp Image 2026-12-20 at 14.30.58 (1).jpeg",
+  "WhatsApp Image 2026-12-20 at 14.30.58 (2).jpeg",
+  "WhatsApp Image 2026-12-20 at 14.30.59.jpeg",
+  "WhatsApp Image 2026-12-20 at 14.30.59 (1).jpeg",
+  "WhatsApp Image 2026-12-20 at 14.30.59 (2).jpeg",
 ];
 
 /** La primera feria del arreglo es la más reciente (a ella redirige /ferias). */
